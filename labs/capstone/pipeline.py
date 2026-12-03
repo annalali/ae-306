@@ -24,6 +24,7 @@ sys.path.insert(0, str(LABS))
 
 import qafila as Q  # noqa: E402
 import contract_gate as G  # noqa: E402
+from capstone import my_steps
 
 OUT = Q.ARTIFACTS / "capstone"
 DB = OUT / "qafila.duckdb"
@@ -57,49 +58,49 @@ def land_raw():
 @step
 def ingest_supplier_api() -> int:
     """Incremental, idempotent load of the supplier price API: a key per version and a stored cursor (Lab 2.1)."""
-    raise NotImplementedError("your code here")
+    return my_steps.run_ingest_supplier_api(DB, OUT, REPORT)
 
 
 @step
 def ingest_supplier_changes() -> int:
     """Apply the change feed by log position and keep supplier history as a type 2 table (Lab 2.3)."""
-    raise NotImplementedError("your code here")
+    return my_steps.run_ingest_supplier_changes(DB, REPORT)
 
 
 @step
 def contract_gate(batch_file: str) -> bool:
     """Land the November batch and run the ODCS contract; True when the refresh may go on (Lab 3.3)."""
-    raise NotImplementedError("your code here")
+    return my_steps.run_contract_gate(DB, batch_file, REPORT)
 
 
 @step
 def build_models() -> dict:
     """Staging, dimensions, the fact at order-line grain and the monthly mart (Labs 3.1 and 3.2)."""
-    raise NotImplementedError("your code here")
+    return my_steps.run_build_models(DB, REPORT)
 
 
 @step
 def backfill(month: str) -> int:
     """After a fix, rebuild one month of the monthly mart and leave the other months as they were (Lab 3.4)."""
-    raise NotImplementedError("your code here")
+    return my_steps.run_backfill(DB, month, REPORT)
 
 
 @step
 def run_tests() -> dict:
     """Grain, keys, relationships and the reconciliation with finance's five answers (Lab 3.1)."""
-    raise NotImplementedError("your code here")
+    return my_steps.run_tests_step(DB, REPORT)
 
 
 @step
 def write_iceberg() -> int:
     """The mart as an Iceberg table partitioned by month of the order date (Lab 4.1)."""
-    raise NotImplementedError("your code here")
+    return my_steps.run_write_iceberg(DB, OUT, REPORT)
 
 
 @step
 def govern() -> dict:
     """Minimise, mask for the analyst role in its own database, and test access (Lab 4.4)."""
-    raise NotImplementedError("your code here")
+    return my_steps.run_govern(DB, OUT, REPORT)
 
 
 def report():

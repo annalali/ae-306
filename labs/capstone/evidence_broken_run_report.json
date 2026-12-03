@@ -1,0 +1,58 @@
+{
+ "steps": [
+  {
+   "step": "land_raw",
+   "status": "done",
+   "seconds": 0.74
+  },
+  {
+   "step": "ingest_supplier_api",
+   "status": "done",
+   "seconds": 0.86
+  },
+  {
+   "step": "ingest_supplier_changes",
+   "status": "done",
+   "seconds": 0.15
+  },
+  {
+   "step": "contract_gate",
+   "status": "done",
+   "seconds": 0.13
+  }
+ ],
+ "row_counts": {
+  "mart.dim_customer": 240,
+  "mart.dim_product": 58,
+  "mart.dim_supplier": 52,
+  "mart.fct_order_line": 17665,
+  "mart.margin_by_month": 3,
+  "mart.margin_monthly": 3,
+  "raw.customers": 239,
+  "raw.november_batch": 37,
+  "raw.order_lines": 18630,
+  "raw.orders": 5257,
+  "raw.prices": 102,
+  "raw.products": 58,
+  "raw.shipments": 5050,
+  "raw.supplier_history": 52,
+  "raw.supplier_prices": 102,
+  "stg.customers": 239,
+  "stg.order_lines": 18403,
+  "stg.orders": 5257,
+  "stg.prices": 102,
+  "stg.products": 58,
+  "stg.shipments": 5050
+ },
+ "tests": {
+  "api_ingestion_loaded": true,
+  "scd2_no_overlapping_ranges": true,
+  "contract_gate_passed": false
+ },
+ "contract_failed_checks": [
+  "cost_present",
+  "cost_positive_number"
+ ],
+ "mart_refreshed": false,
+ "total_seconds": 1.89
+}
